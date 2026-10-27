@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Why open AI models can be withdrawn, and what K-12 district leaders should ask before building on one.">
+<title>When Open AI Closes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,650&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: single trade-news reading column (~66ch) with full-width figure panels and a sticky-free masthead */
+:root{
+  --bg:#fbfbf9; --fg:#1d2430; --muted:#5b6575; --rule:#d9dde3; --panel:#f0f2f4;
+  --accent:#1f5f8b; --accent-soft:#e3eef6; --on:#2f7a4a; --on-soft:#e4f2e8; --partial:#a8631c; --partial-soft:#f8ebdc; --off:#6b7380; --off-soft:#eceef1;
+  --display:"Newsreader",Georgia,"Times New Roman",serif;
+  --body:"IBM Plex Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14181e; --fg:#e7eaee; --muted:#a2abb8; --rule:#2c333d; --panel:#1c222a;
+  --accent:#7fb6dd; --accent-soft:#1d2d3b; --on:#7cc795; --on-soft:#1a2e22; --partial:#e2a865; --partial-soft:#33261a; --off:#9aa3af; --off-soft:#232930; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14181e; --fg:#e7eaee; --muted:#a2abb8; --rule:#2c333d; --panel:#1c222a;
+  --accent:#7fb6dd; --accent-soft:#1d2d3b; --on:#7cc795; --on-soft:#1a2e22; --partial:#e2a865; --partial-soft:#33261a; --off:#9aa3af; --off-soft:#232930; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:1.0625rem;line-height:1.65}
+.wrap{max-width:46rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:1.5rem 4rem}
+.masthead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;align-items:baseline;border-bottom:3px solid var(--fg);padding-bottom:.5rem}
+.brand{font-family:var(--display);font-weight:650;font-size:1.35rem;letter-spacing:.01em}
+.section-tag{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--display);font-weight:650;font-size:clamp(1.9rem,5vw,2.75rem);line-height:1.12;margin:1.4rem 0 .7rem;text-wrap:balance}
+.dek{font-size:1.2rem;line-height:1.5;color:var(--muted);margin:0 0 1rem}
+.byline{font-size:.875rem;color:var(--muted);border-block:1px solid var(--rule);padding-block:.6rem;display:flex;flex-wrap:wrap;gap:.25rem 1rem}
+.byline b{color:var(--fg);font-weight:600}
+h2{font-family:var(--display);font-weight:650;font-size:1.6rem;line-height:1.2;margin:2.4rem 0 .6rem;text-wrap:balance}
+p{margin:0 0 1rem}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cite{color:var(--muted);font-size:.9em;white-space:nowrap}
+.illus{background:var(--panel);border-left:4px solid var(--accent);padding:1rem 1.1rem;margin:1.4rem 0;font-size:1rem}
+.illus .lbl{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:.35rem}
+.pull{font-family:var(--display);font-size:1.55rem;line-height:1.3;margin:2rem 0;padding:.9rem 0;border-block:2px solid var(--fg);text-wrap:balance}
+.pull span{display:block;font-family:var(--body);font-size:.85rem;color:var(--muted);margin-top:.5rem}
+figure{margin:1.8rem 0;padding:1.1rem;border:1px solid var(--rule);border-radius:6px;background:var(--bg)}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:.9rem;line-height:1.5}
+figcaption b{color:var(--fg)}
+.fig-title{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem}
+/* Figure 1: layers */
+.layers{display:grid;gap:.5rem}
+.layer{display:grid;grid-template-columns:1fr auto;gap:.75rem;align-items:center;padding:.7rem .9rem;border-radius:5px;border:1.5px solid}
+.layer .name{font-weight:600}
+.layer .what{font-size:.9rem;color:var(--muted);display:block;font-weight:400}
+.layer .st{font-family:var(--mono);font-size:.78rem;white-space:nowrap;padding:.15rem .5rem;border-radius:999px}
+.layer.yes{background:var(--on-soft);border-color:var(--on)} .layer.yes .st{background:var(--on);color:var(--bg)}
+.layer.no{background:var(--off-soft);border-color:var(--off);border-style:dashed} .layer.no .st{background:var(--off);color:var(--bg)}
+/* Figure 2: timeline */
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.ph{border:1.5px solid;border-radius:5px;padding:.75rem .8rem;min-width:0}
+.ph .when{font-family:var(--mono);font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;display:block;margin-bottom:.3rem}
+.ph .state{font-weight:600;display:block;margin-bottom:.25rem}
+.ph p{font-size:.88rem;margin:0;color:var(--muted)}
+.ph.partial{background:var(--partial-soft);border-color:var(--partial)} .ph.partial .when{color:var(--partial)}
+.ph.off{background:var(--off-soft);border-color:var(--off);border-style:dashed} .ph.off .when{color:var(--off)}
+.ph.on{background:var(--on-soft);border-color:var(--on)} .ph.on .when{color:var(--on)}
+.lane{margin-top:.7rem;border:1.5px solid var(--accent);background:var(--accent-soft);border-radius:5px;padding:.6rem .85rem;font-size:.9rem;display:flex;gap:.6rem;align-items:center}
+.lane .arrow{flex:1;min-width:2rem;height:0;border-top:2px solid var(--accent);position:relative}
+.lane .arrow::after{content:"";position:absolute;right:-1px;top:-6px;border-left:9px solid var(--accent);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.lane b{white-space:nowrap}
+@media (max-width:560px){.tl{grid-template-columns:1fr}.lane{flex-wrap:wrap}.lane .arrow{display:none}}
+/* Checklist */
+.checklist{counter-reset:q;list-style:none;padding:0;margin:1rem 0;display:grid;gap:.75rem}
+.checklist li{counter-increment:q;display:grid;grid-template-columns:2.2rem 1fr;gap:.6rem;align-items:start;padding:.8rem .9rem;background:var(--panel);border-radius:5px}
+.checklist li::before{content:counter(q);font-family:var(--mono);font-weight:500;color:var(--accent);border:1.5px solid var(--accent);border-radius:50%;width:1.9rem;height:1.9rem;display:grid;place-items:center;font-size:.85rem}
+.checklist b{display:block}
+.checklist span{font-size:.94rem;color:var(--muted)}
+.refs{font-size:.88rem;line-height:1.5;padding-left:1.2rem}
+.refs li{margin-bottom:.55rem;overflow-wrap:anywhere}
+.note{font-size:.82rem;color:var(--muted);border-top:1px solid var(--rule);padding-top:1rem;margin-top:2rem}
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="masthead">
+    <div class="brand">District Tech Brief</div>
+    <div class="section-tag">Technology · Procurement</div>
+  </header>
+
+  <h1>Your district built on an “open” AI model. What happens if the company stops?</h1>
+  <p class="dek">Free, downloadable AI models are pitched as a way to avoid depending on one vendor. Research and Meta’s 2026 reversals show that this independence can be withdrawn, and current rules don’t account for it.</p>
+  <div class="byline"><span><b>Vishnu Sree Peram</b></span><span>October 2026</span><span>7-minute read</span></div>
+
+  <div class="illus"><span class="lbl">An illustrative scenario</span>
+  Picture a district technology team that spends a school year adapting a free AI model to answer staff help-desk tickets. The model runs on the district’s own servers, so no student or staff data leaves the building, and there is no subscription to renew. Then the company behind the model announces it will stop developing it. The copy on the district’s servers keeps working. The security fixes, updates, and newer versions do not arrive.</div>
+
+  <p>That scenario is not far-fetched. Meta’s Llama models, which the company described as open source, were downloaded roughly 1.2 billion times. In April 2026, Meta released a new model with nothing available to download and stopped developing Llama, leaving the people who had built on it without a path forward <span class="cite">(Vaughan-Nichols, 2026)</span>. Four months later, Meta reversed course again and released the weights of its most powerful model <span class="cite">(Kharpal, 2026)</span>.</p>
+  <p>For district leaders weighing AI tools, the lesson is less about Meta than about a word. “Open” sounds like a permanent promise. In practice, it is a decision a company makes with each release, and it can change.</p>
+
+  <h2>What does “open” actually include?</h2>
+  <p>An AI model has three main parts. The <b>weights</b> are the numbers the model learns during training; they determine how it behaves. The <b>training code</b> is the recipe used to build it. The <b>training data</b> is the material it learned from. Most models marketed as open publish only the first part.</p>
+
+  <figure aria-labelledby="f1cap">
+    <div class="fig-title">Figure 1 · What Meta’s early Llama releases included</div>
+    <div class="layers">
+      <div class="layer yes"><div><span class="name">Weights</span><span class="what">The learned numbers that make the model work</span></div><span class="st">✓ Released</span></div>
+      <div class="layer no"><div><span class="name">Training code</span><span class="what">How the model was built</span></div><span class="st">✕ Withheld</span></div>
+      <div class="layer no"><div><span class="name">Training data</span><span class="what">What the model learned from</span></div><span class="st">✕ Withheld</span></div>
+      <div class="layer no"><div><span class="name">Unrestricted use</span><span class="what">Freedom to use the model for any purpose</span></div><span class="st">✕ Restricted</span></div>
+    </div>
+    <figcaption id="f1cap"><b>Figure 1. Weights alone are the start of openness, not proof of it.</b> Meta published Llama’s weights but kept its code and data private and attached use restrictions. Based on Liesenfeld and Dingemanse (2024) and Open Source Initiative (2025). Graphic by the author.</figcaption>
+  </figure>
+
+  <p>That gap matters because weights alone let you run a model but not check how it was made. The Open Source Initiative, the group that has defined open-source software for decades, concluded that Meta’s license “is still not Open Source” <span class="cite">(Maris, 2025)</span>. Its 2024 definition requires that open AI include the data information and code used to build it <span class="cite">(Open Source Initiative, 2024)</span>. Researchers who scored more than 45 “open” models found that many companies use the label to “collect brownie points for openness without disclosing critical information of training and tuning procedures,” a practice they call open-washing <span class="cite">(Liesenfeld &amp; Dingemanse, 2024, p. 1776)</span>.</p>
+
+  <h2>Can a company take openness back?</h2>
+  <p>Partly. Researchers and regulators agree that once weights are downloaded, they can’t be recalled. A Princeton- and Stanford-led team states that “open release of model weights is irreversible” <span class="cite">(Kapoor et al., 2024, p. 2)</span>, and a 2024 U.S. Commerce Department report notes that published weights are “difficult to ‘un-release’” <span class="cite">(NTIA, 2024, p. 11)</span>.</p>
+  <p>What a company can do is stop releasing. That is how Meta withdrew openness in 2026, and it is the risk that matters most to an organization that depends on updates.</p>
+
+  <figure aria-labelledby="f2cap">
+    <div class="fig-title">Figure 2 · Meta’s openness, 2023–2026</div>
+    <div class="tl">
+      <div class="ph partial"><span class="when">2023–2025</span><span class="state">Partly open</span><p>Weights released; code and data withheld; use restricted</p></div>
+      <div class="ph off"><span class="when">April 2026</span><span class="state">Closed</span><p>New model not downloadable; Llama development stopped</p></div>
+      <div class="ph on"><span class="when">August 2026</span><span class="state">Reopened</span><p>Weights of its most powerful model released</p></div>
+    </div>
+    <div class="lane"><span>Copies already downloaded</span><span class="arrow" aria-hidden="true"></span><b>Stay usable, but stop improving</b></div>
+    <figcaption id="f2cap"><b>Figure 2. Openness as a file is permanent; openness as a practice is not.</b> Files already downloaded remain available (bottom bar), but whether new open releases arrive changed twice in one year. Based on Vaughan-Nichols (2026), Kharpal (2026), Kapoor et al. (2024), and NTIA (2024). Graphic by the author.</figcaption>
+  </figure>
+
+  <div class="pull">A downloaded model stays on your servers. Updates and fixes do not.<span>Most research and policy measure openness once, at release, and never check whether it continues.</span></div>
+
+  <h2>Doesn’t open AI keep big tech from controlling everything?</h2>
+  <p>It can help. Kapoor and colleagues find that open models offer real benefits “that span innovation, competition, the distribution of decision-making power, and transparency” <span class="cite">(Kapoor et al., 2024, p. 1)</span>. Running a model locally can also keep sensitive data in-house, which matters to districts bound by student privacy law <span class="cite">(Kapoor et al., 2024, p. 3; NTIA, 2024, p. 2)</span>.</p>
+  <p>Other researchers are more skeptical. Building and deploying AI still depends on computing power, data, and distribution that a few companies control, and “access to market remains a constrained resource” <span class="cite">(Widder et al., 2024, p. 828)</span>. Both views can be true at once: an open model can lower costs today while leaving a district dependent on one company’s future choices.</p>
+
+  <h2>Do the rules protect districts?</h2>
+  <p>Not on this point. The European Union’s AI Act waives some documentation duties for models released under a free and open-source license with public weights <span class="cite">(European Union, 2024, Art. 53(2))</span>. In the U.S., the Commerce Department decided in 2024 that the evidence did not yet justify restricting open models and recommended monitoring instead <span class="cite">(NTIA, 2024, p. 3)</span>. Both approaches judge a model on the day it is released. Neither requires a company to keep supporting it.</p>
+
+  <h2>Where do district leaders go from here?</h2>
+  <p>Treat “open” as a claim to verify rather than a guarantee. Before building on an open model, ask:</p>
+  <ol class="checklist">
+    <li><div><b>Which parts are published?</b><span>Weights only, or also the code and a description of the training data?</span></div></li>
+    <li><div><b>What does the license allow?</b><span>Check for use restrictions or limits that could apply to your district or a vendor you work with.</span></div></li>
+    <li><div><b>Who maintains it, and for how long?</b><span>Ask whether the developer or vendor commits to security fixes for a set period.</span></div></li>
+    <li><div><b>How much notice comes before support ends?</b><span>Put a notice period in vendor contracts that depend on the model.</span></div></li>
+    <li><div><b>What is the exit plan?</b><span>Confirm you can keep running the last version, and identify an alternative model you could switch to.</span></div></li>
+  </ol>
+  <p>A larger question remains open for policymakers: should rules that reward openness require it to last? For now, that decision rests with the companies, which means districts should plan as if it could change again.</p>
+
+  <h2>Sources</h2>
+  <ol class="refs">
+    <li>European Union. (2024). <i>Regulation (EU) 2024/1689 (Artificial Intelligence Act)</i>, Article 53. <a href="https://artificialintelligenceact.eu/article/53/">artificialintelligenceact.eu/article/53</a></li>
+    <li>Kapoor, S., Bommasani, R., et al. (2024). Position: On the societal impact of open foundation models. <i>Proceedings of the 41st International Conference on Machine Learning</i>. <a href="https://proceedings.mlr.press/v235/kapoor24a.html">proceedings.mlr.press/v235/kapoor24a.html</a></li>
+    <li>Kharpal, A. (2026, August 10). Meta to open source its most powerful AI model as it takes swipe at OpenAI, Anthropic. <i>CNBC</i>. <a href="https://www.cnbc.com/2026/08/10/meta-muse-glimmer-open-weight-ai.html">cnbc.com</a></li>
+    <li>Liesenfeld, A., &amp; Dingemanse, M. (2024). Rethinking open source generative AI: Open-washing and the EU AI Act. <i>Proceedings of ACM FAccT ’24</i>, 1774–1787. <a href="https://doi.org/10.1145/3630106.3659005">doi.org/10.1145/3630106.3659005</a></li>
+    <li>Maris, J. (2025, February 18). Meta’s LLaMa license is still not Open Source. <i>Open Source Initiative</i>. <a href="https://opensource.org/blog/metas-llama-license-is-still-not-open-source">opensource.org</a></li>
+    <li>National Telecommunications and Information Administration (NTIA). (2024). <i>Dual-use foundation models with widely available model weights</i>. U.S. Department of Commerce. <a href="https://www.ntia.gov/sites/default/files/publications/ntia-ai-open-model-report.pdf">ntia.gov</a></li>
+    <li>Open Source Initiative. (2024). <i>The Open Source AI Definition 1.0</i>. <a href="https://opensource.org/ai/open-source-ai-definition">opensource.org/ai/open-source-ai-definition</a></li>
+    <li>Vaughan-Nichols, S. J. (2026, April 30). Meta abandons open-source Llama for proprietary Muse Spark. <i>The New Stack</i>. <a href="https://thenewstack.io/meta-abandons-llama-spark/">thenewstack.io</a></li>
+    <li>Widder, D. G., Whittaker, M., &amp; West, S. M. (2024). Why “open” AI systems are actually closed, and why this matters. <i>Nature, 635</i>, 827–833. <a href="https://doi.org/10.1038/s41586-024-08141-1">doi.org/10.1038/s41586-024-08141-1</a></li>
+  </ol>
+  <p class="note"><b>Image credits:</b> Figures 1 and 2 are original graphics by the author, based on the sources cited in their captions. <b>About this piece:</b> a genre translation of the literature review “The Permanence Assumption,” written in the style of a trade-publication explainer for K-12 technology leaders. “District Tech Brief” is a fictional masthead created for this assignment.</p>
+</div>
+
+</body>
+</html>
