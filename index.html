@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Why open AI models can be withdrawn, and what K-12 district leaders should ask before building on one.">
-<title>When Open AI Closes</title>
+<meta name="description" content="A small business guide to picking an open-weight AI model, and what “open” does and does not promise.">
+<title>Choose Your Open Model</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,650&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
-/* Layout: single trade-news reading column (~66ch) with full-width figure panels and a sticky-free masthead */
+/* Layout: single business-explainer column (~66ch) with full-width figure panels */
 :root{
   --bg:#fbfbf9; --fg:#1d2430; --muted:#5b6575; --rule:#d9dde3; --panel:#f0f2f4;
   --accent:#1f5f8b; --accent-soft:#e3eef6; --on:#2f7a4a; --on-soft:#e4f2e8; --partial:#a8631c; --partial-soft:#f8ebdc; --off:#6b7380; --off-soft:#eceef1;
@@ -22,7 +22,7 @@
 :root[data-theme="dark"]{
   --bg:#14181e; --fg:#e7eaee; --muted:#a2abb8; --rule:#2c333d; --panel:#1c222a;
   --accent:#7fb6dd; --accent-soft:#1d2d3b; --on:#7cc795; --on-soft:#1a2e22; --partial:#e2a865; --partial-soft:#33261a; --off:#9aa3af; --off-soft:#232930; color-scheme:dark}
-body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:1.0625rem;line-height:1.65}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:1.0625rem;line-height:1.65}
 .wrap{max-width:46rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:1.5rem 4rem}
 .masthead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;align-items:baseline;border-bottom:3px solid var(--fg);padding-bottom:.5rem}
 .brand{font-family:var(--display);font-weight:650;font-size:1.35rem;letter-spacing:.01em}
@@ -36,15 +36,32 @@ p{margin:0 0 1rem}
 a{color:var(--accent);text-underline-offset:2px}
 a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .cite{color:var(--muted);font-size:.9em;white-space:nowrap}
-.illus{background:var(--panel);border-left:4px solid var(--accent);padding:1rem 1.1rem;margin:1.4rem 0;font-size:1rem}
-.illus .lbl{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:.35rem}
+.keys{background:var(--panel);border-left:4px solid var(--accent);padding:1rem 1.1rem;margin:1.4rem 0;font-size:1rem}
+.keys .lbl{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:.45rem}
+.keys ul{margin:0;padding-left:1.15rem}
+.keys li{margin-bottom:.35rem}
 .pull{font-family:var(--display);font-size:1.55rem;line-height:1.3;margin:2rem 0;padding:.9rem 0;border-block:2px solid var(--fg);text-wrap:balance}
 .pull span{display:block;font-family:var(--body);font-size:.85rem;color:var(--muted);margin-top:.5rem}
 figure{margin:1.8rem 0;padding:1.1rem;border:1px solid var(--rule);border-radius:6px;background:var(--bg)}
 figcaption{font-size:.85rem;color:var(--muted);margin-top:.9rem;line-height:1.5}
 figcaption b{color:var(--fg)}
 .fig-title{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem}
-/* Figure 1: layers */
+/* Figure 1: two-lane timeline */
+.lanes{display:grid;gap:.9rem}
+.lane-h{font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.35rem;display:flex;align-items:center;gap:.45rem}
+.lane-h i{display:inline-block;width:.8rem;height:.8rem;border-radius:2px;border:1.5px solid}
+.lane-h.gov i{background:var(--accent-soft);border-color:var(--accent)}
+.lane-h.meta i{background:var(--off-soft);border-color:var(--off);border-style:dashed}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem}
+.step{border:1.5px solid;border-radius:5px;padding:.6rem .65rem;min-width:0;font-size:.86rem;line-height:1.4}
+.step b{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.2rem;font-weight:500}
+.gov .step{background:var(--accent-soft);border-color:var(--accent)}
+.gov .step b{color:var(--accent)}
+.meta .step{background:var(--off-soft);border-color:var(--off);border-style:dashed}
+.meta .step b{color:var(--off)}
+.step.blank{visibility:hidden}
+@media (max-width:620px){.steps{grid-template-columns:1fr 1fr}.step.blank{display:none}}
+/* Figure 2: layers */
 .layers{display:grid;gap:.5rem}
 .layer{display:grid;grid-template-columns:1fr auto;gap:.75rem;align-items:center;padding:.7rem .9rem;border-radius:5px;border:1.5px solid}
 .layer .name{font-weight:600}
@@ -52,21 +69,12 @@ figcaption b{color:var(--fg)}
 .layer .st{font-family:var(--mono);font-size:.78rem;white-space:nowrap;padding:.15rem .5rem;border-radius:999px}
 .layer.yes{background:var(--on-soft);border-color:var(--on)} .layer.yes .st{background:var(--on);color:var(--bg)}
 .layer.no{background:var(--off-soft);border-color:var(--off);border-style:dashed} .layer.no .st{background:var(--off);color:var(--bg)}
-/* Figure 2: timeline */
-.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
-.ph{border:1.5px solid;border-radius:5px;padding:.75rem .8rem;min-width:0}
-.ph .when{font-family:var(--mono);font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;display:block;margin-bottom:.3rem}
-.ph .state{font-weight:600;display:block;margin-bottom:.25rem}
-.ph p{font-size:.88rem;margin:0;color:var(--muted)}
-.ph.partial{background:var(--partial-soft);border-color:var(--partial)} .ph.partial .when{color:var(--partial)}
-.ph.off{background:var(--off-soft);border-color:var(--off);border-style:dashed} .ph.off .when{color:var(--off)}
-.ph.on{background:var(--on-soft);border-color:var(--on)} .ph.on .when{color:var(--on)}
-.lane{margin-top:.7rem;border:1.5px solid var(--accent);background:var(--accent-soft);border-radius:5px;padding:.6rem .85rem;font-size:.9rem;display:flex;gap:.6rem;align-items:center}
-.lane .arrow{flex:1;min-width:2rem;height:0;border-top:2px solid var(--accent);position:relative}
-.lane .arrow::after{content:"";position:absolute;right:-1px;top:-6px;border-left:9px solid var(--accent);border-top:5px solid transparent;border-bottom:5px solid transparent}
-.lane b{white-space:nowrap}
-@media (max-width:560px){.tl{grid-template-columns:1fr}.lane{flex-wrap:wrap}.lane .arrow{display:none}}
-/* Checklist */
+/* Figure 3: deal table */
+.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
+.tbl th,.tbl td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl th{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.tbl tr.hl td{background:var(--partial-soft);font-weight:600}
+.tbl td.none{font-family:var(--mono);font-size:.82rem;color:var(--partial)}
 .checklist{counter-reset:q;list-style:none;padding:0;margin:1rem 0;display:grid;gap:.75rem}
 .checklist li{counter-increment:q;display:grid;grid-template-columns:2.2rem 1fr;gap:.6rem;align-items:start;padding:.8rem .9rem;background:var(--panel);border-radius:5px}
 .checklist li::before{content:counter(q);font-family:var(--mono);font-weight:500;color:var(--accent);border:1.5px solid var(--accent);border-radius:50%;width:1.9rem;height:1.9rem;display:grid;place-items:center;font-size:.85rem}
@@ -75,91 +83,131 @@ figcaption b{color:var(--fg)}
 .refs{font-size:.88rem;line-height:1.5;padding-left:1.2rem}
 .refs li{margin-bottom:.55rem;overflow-wrap:anywhere}
 .note{font-size:.82rem;color:var(--muted);border-top:1px solid var(--rule);padding-top:1rem;margin-top:2rem}
+h3{font-size:1rem;margin:1.6rem 0 .4rem}
+
+/* Figure: horizontal range/bar charts */
+.bars{display:grid;gap:.85rem}
+.bar-row{display:grid;grid-template-columns:9.5rem 1fr;gap:.75rem;align-items:center}
+.bar-row .lab{font-size:.88rem;line-height:1.3}
+.bar-row .lab small{display:block;color:var(--muted);font-size:.78rem}
+.track{position:relative;height:1.9rem;background:var(--panel);border-radius:4px}
+.fill{box-sizing:border-box;position:absolute;top:0;bottom:0;border-radius:4px;display:flex;align-items:center;padding:0 .5rem;font-family:var(--mono);font-size:.75rem;white-space:nowrap}
+.fill.good{background:var(--on-soft);border:1.5px solid var(--on);color:var(--fg)}
+.fill.weak{background:var(--partial-soft);border:1.5px dashed var(--partial);color:var(--fg)}
+.fill.range{background:var(--accent-soft);border:1.5px solid var(--accent);color:var(--fg)}
+.axis{display:grid;grid-template-columns:9.5rem 1fr;gap:.75rem;font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+.axis div:last-child{display:flex;justify-content:space-between}
+@media (max-width:560px){.bar-row,.axis{grid-template-columns:1fr}.axis div:first-child{display:none}}
 </style>
-<style>body{margin:0}</style>
 </head>
 <body>
 
 <div class="wrap">
   <header class="masthead">
-    <div class="brand">District Tech Brief</div>
-    <div class="section-tag">Technology · Procurement</div>
+    <div class="brand">The Owner’s Desk</div>
+    <div class="section-tag">Technology · Operations</div>
   </header>
 
-  <h1>Your district built on an “open” AI model. What happens if the company stops?</h1>
-  <p class="dek">Free, downloadable AI models are pitched as a way to avoid depending on one vendor. Research and Meta’s 2026 reversals show that this independence can be withdrawn, and current rules don’t account for it.</p>
-  <div class="byline"><span><b>Vishnu Sree Peram</b></span><span>October 2026</span><span>7-minute read</span></div>
+  <h1>Choose your open model the right way</h1>
+  <p class="dek">Free AI models you can run yourself are now a normal choice for businesses that want to cut costs and keep customer data in-house. Here is how a small business can pick one, and what “open” does and does not promise.</p>
+  <div class="byline"><span><b>Vishnu Sree Peram</b></span><span>December 2026</span><span>8-minute read</span></div>
 
-  <div class="illus"><span class="lbl">An illustrative scenario</span>
-  Picture a district technology team that spends a school year adapting a free AI model to answer staff help-desk tickets. The model runs on the district’s own servers, so no student or staff data leaves the building, and there is no subscription to renew. Then the company behind the model announces it will stop developing it. The copy on the district’s servers keeps working. The security fixes, updates, and newer versions do not arrive.</div>
+  <div class="keys"><span class="lbl">Key takeaways</span>
+    <ul>
+      <li>Most organizations have tried open-weight AI models, but many are still testing. Only about half of those using them have put them into everyday operations.</li>
+      <li>Open models shine at simple, repeated tasks and can cost far less than paying per use. They still struggle with complex work.</li>
+      <li>“Open” describes the file you download, not the future. Check the license and who will keep the model updated before you build on it.</li>
+    </ul>
+  </div>
 
-  <p>That scenario is not far-fetched. Meta’s Llama models, which the company described as open source, were downloaded roughly 1.2 billion times. In April 2026, Meta released a new model with nothing available to download and stopped developing Llama, leaving the people who had built on it without a path forward <span class="cite">(Vaughan-Nichols, 2026)</span>. Four months later, Meta reversed course again and released the weights of its most powerful model <span class="cite">(Kharpal, 2026)</span>.</p>
-  <p>For district leaders weighing AI tools, the lesson is less about Meta than about a word. “Open” sounds like a permanent promise. In practice, it is a decision a company makes with each release, and it can change.</p>
+  <p>If you run a small business, you have probably been told that AI can answer customer emails, summarize documents or sort invoices. You have two ways to get it. You can rent a model from a company and pay each time you use it, or you can download an AI model, often marketed as “open source,” and run it on your own computer.</p>
+  <p>The second option is no longer unusual. In a 2025 survey of more than 700 technology leaders, McKinsey found that 63% of organizations use open AI models, and 60% of users cited lower implementation costs as a reason <span class="cite">(McKinsey &amp; Company, 2025)</span>. A Linux Foundation review reports that small businesses are “adopting OSAI at higher rates than their larger counterparts” <span class="cite">(Nagle, 2025)</span>. But adoption is not the same as success. Mozilla’s 2026 report found that just over half of organizations using open models had moved them into everyday operations <span class="cite">(Help Net Security, 2026)</span>. The hardest part is getting from a trial to something the business relies on.</p>
 
-  <h2>What does “open” actually include?</h2>
-  <p>An AI model has three main parts. The <b>weights</b> are the numbers the model learns during training; they determine how it behaves. The <b>training code</b> is the recipe used to build it. The <b>training data</b> is the material it learned from. Most models marketed as open publish only the first part.</p>
+  <h2>Step 1: Know what “open” actually gives you</h2>
+  <p>An AI model has three main parts. The <b>weights</b> are the numbers the model learns during training; they are the file you download and run. The <b>training code</b> is the recipe used to build it. The <b>training data</b> is what it learned from. Most models marketed as open release only the weights, which is why researchers call them <b>open-weight</b> models. You get the finished cake, not the recipe.</p>
 
   <figure aria-labelledby="f1cap">
-    <div class="fig-title">Figure 1 · What Meta’s early Llama releases included</div>
+    <div class="fig-title">Figure 1 · What a typical “open” release includes</div>
     <div class="layers">
-      <div class="layer yes"><div><span class="name">Weights</span><span class="what">The learned numbers that make the model work</span></div><span class="st">✓ Released</span></div>
-      <div class="layer no"><div><span class="name">Training code</span><span class="what">How the model was built</span></div><span class="st">✕ Withheld</span></div>
-      <div class="layer no"><div><span class="name">Training data</span><span class="what">What the model learned from</span></div><span class="st">✕ Withheld</span></div>
-      <div class="layer no"><div><span class="name">Unrestricted use</span><span class="what">Freedom to use the model for any purpose</span></div><span class="st">✕ Restricted</span></div>
+      <div class="layer yes"><div><span class="name">Weights</span><span class="what">The file you download and run</span></div><span class="st">✓ Released</span></div>
+      <div class="layer no"><div><span class="name">Training code</span><span class="what">The recipe for building the next version</span></div><span class="st">✕ Usually withheld</span></div>
+      <div class="layer no"><div><span class="name">Training data</span><span class="what">What the model learned from</span></div><span class="st">✕ Usually withheld</span></div>
+      <div class="layer no"><div><span class="name">Unrestricted use</span><span class="what">Freedom to use it for any purpose</span></div><span class="st">✕ Often restricted</span></div>
     </div>
-    <figcaption id="f1cap"><b>Figure 1. Weights alone are the start of openness, not proof of it.</b> Meta published Llama’s weights but kept its code and data private and attached use restrictions. Based on Liesenfeld and Dingemanse (2024) and Open Source Initiative (2025). Graphic by the author.</figcaption>
+    <figcaption id="f1cap"><b>Figure 1. You get the file, not the recipe.</b> Meta’s Llama models, for example, released weights but kept code and data private and attached use restrictions. Based on Liesenfeld and Dingemanse (2024) and Maris (2025). Graphic by the author.</figcaption>
   </figure>
 
-  <p>That gap matters because weights alone let you run a model but not check how it was made. The Open Source Initiative, the group that has defined open-source software for decades, concluded that Meta’s license “is still not Open Source” <span class="cite">(Maris, 2025)</span>. Its 2024 definition requires that open AI include the data information and code used to build it <span class="cite">(Open Source Initiative, 2024)</span>. Researchers who scored more than 45 “open” models found that many companies use the label to “collect brownie points for openness without disclosing critical information of training and tuning procedures,” a practice they call open-washing <span class="cite">(Liesenfeld &amp; Dingemanse, 2024, p. 1776)</span>.</p>
+  <p>That gap is not a dealbreaker. You can run, test and adapt the weights. But it means the label can say more than the product delivers. The Open Source Initiative, which maintains the definition of open-source software, concluded that Meta’s Llama license “is still not Open Source” <span class="cite">(Maris, 2025)</span>. Researchers who scored more than 45 “open” models found many companies use the label without “disclosing critical information of training and tuning procedures,” a practice they call open-washing <span class="cite">(Liesenfeld &amp; Dingemanse, 2024, p. 1776)</span>. Read “open” as a description of one file, then check the rest.</p>
 
-  <h2>Can a company take openness back?</h2>
-  <p>Partly. Researchers and regulators agree that once weights are downloaded, they can’t be recalled. A Princeton- and Stanford-led team states that “open release of model weights is irreversible” <span class="cite">(Kapoor et al., 2024, p. 2)</span>, and a 2024 U.S. Commerce Department report notes that published weights are “difficult to ‘un-release’” <span class="cite">(NTIA, 2024, p. 11)</span>.</p>
-  <p>What a company can do is stop releasing. That is how Meta withdrew openness in 2026, and it is the risk that matters most to an organization that depends on updates.</p>
+  <h2>Step 2: Match the model to the job</h2>
+  <p>The models small businesses can afford to run are small ones, and small models are good at some tasks and poor at others. A 2026 study at Lausanne University Hospital in Switzerland tested six open-weight models on real patient records. The hospital chose open models because commercial services “store or process data externally, which is often in conflict with ensuring patient data protection” <span class="cite">(Xu et al., 2026)</span>. The results were uneven.</p>
 
   <figure aria-labelledby="f2cap">
-    <div class="fig-title">Figure 2 · Meta’s openness, 2023–2026</div>
-    <div class="tl">
-      <div class="ph partial"><span class="when">2023–2025</span><span class="state">Partly open</span><p>Weights released; code and data withheld; use restricted</p></div>
-      <div class="ph off"><span class="when">April 2026</span><span class="state">Closed</span><p>New model not downloadable; Llama development stopped</p></div>
-      <div class="ph on"><span class="when">August 2026</span><span class="state">Reopened</span><p>Weights of its most powerful model released</p></div>
+    <div class="fig-title">Figure 2 · How small open models scored on real hospital tasks (best score, out of 100)</div>
+    <div class="bars">
+      <div class="bar-row"><div class="lab">Find one fact in a long record<small>Simple, repeated</small></div><div class="track"><div class="fill good" style="left:0;width:99.8%">99.8</div></div></div>
+      <div class="bar-row"><div class="lab">Spot private patient details<small>Judgment needed</small></div><div class="track"><div class="fill weak" style="left:0;width:34%">34</div></div></div>
+      <div class="bar-row"><div class="lab">Pull out medical events<small>Complex</small></div><div class="track"><div class="fill weak" style="left:0;width:35%">35</div></div></div>
     </div>
-    <div class="lane"><span>Copies already downloaded</span><span class="arrow" aria-hidden="true"></span><b>Stay usable, but stop improving</b></div>
-    <figcaption id="f2cap"><b>Figure 2. Openness as a file is permanent; openness as a practice is not.</b> Files already downloaded remain available (bottom bar), but whether new open releases arrive changed twice in one year. Based on Vaughan-Nichols (2026), Kharpal (2026), Kapoor et al. (2024), and NTIA (2024). Graphic by the author.</figcaption>
+    <div class="axis" style="margin-top:.5rem"><div></div><div><span>0</span><span>50</span><span>100</span></div></div>
+    <figcaption id="f2cap"><b>Figure 2. Great at lookup, weak at judgment.</b> Scores are F1 accuracy scores converted to a 0–100 scale. A purpose-built tool scored 94 on spotting private details. Data from Xu et al. (2026). Chart by the author.</figcaption>
   </figure>
 
-  <div class="pull">A downloaded model stays on your servers. Updates and fixes do not.<span>Most research and policy measure openness once, at release, and never check whether it continues.</span></div>
+  <p>The authors concluded that small open models “appear feasible for simple retrieval-oriented tasks” but “are currently inadequate for more complex applications” <span class="cite">(Xu et al., 2026)</span>. For a small business, that points to tasks like searching your own documents, tagging support tickets or drafting routine replies. Keep a person in charge of anything that needs judgment.</p>
 
-  <h2>Doesn’t open AI keep big tech from controlling everything?</h2>
-  <p>It can help. Kapoor and colleagues find that open models offer real benefits “that span innovation, competition, the distribution of decision-making power, and transparency” <span class="cite">(Kapoor et al., 2024, p. 1)</span>. Running a model locally can also keep sensitive data in-house, which matters to districts bound by student privacy law <span class="cite">(Kapoor et al., 2024, p. 3; NTIA, 2024, p. 2)</span>.</p>
-  <p>Other researchers are more skeptical. Building and deploying AI still depends on computing power, data, and distribution that a few companies control, and “access to market remains a constrained resource” <span class="cite">(Widder et al., 2024, p. 828)</span>. Both views can be true at once: an open model can lower costs today while leaving a district dependent on one company’s future choices.</p>
+  <h2>Step 3: Do the cost math, including your time</h2>
+  <p>The savings can be large. Myca.ai, a small productivity app, tested replacing GPT-4 in one of its features with open models running on its own cloud server. The team reported costs falling by “up to 29×,” and several open models scored close to GPT-4 in human ratings <span class="cite">(Irugalbandara et al., 2023)</span>. Its own servers also avoided the slowdowns and outages the team saw from the paid service.</p>
 
-  <h2>Do the rules protect districts?</h2>
-  <p>Not on this point. The European Union’s AI Act waives some documentation duties for models released under a free and open-source license with public weights <span class="cite">(European Union, 2024, Art. 53(2))</span>. In the U.S., the Commerce Department decided in 2024 that the evidence did not yet justify restricting open models and recommended monitoring instead <span class="cite">(NTIA, 2024, p. 3)</span>. Both approaches judge a model on the day it is released. Neither requires a company to keep supporting it.</p>
+  <figure aria-labelledby="f3cap">
+    <div class="fig-title">Figure 3 · How long your own hardware takes to pay for itself</div>
+    <div class="bars">
+      <div class="bar-row"><div class="lab">Small model<small>One ~$2,000 graphics card</small></div><div class="track"><div class="fill range" style="left:0.4%;width:3.8%;padding:0"></div><span style="position:absolute;left:calc(4.2% + .5rem);top:0;bottom:0;display:flex;align-items:center;font-family:var(--mono);font-size:.75rem">0.3–3 months</span></div></div>
+      <div class="bar-row"><div class="lab">Medium model<small>$15,000–$30,000 setup</small></div><div class="track"><div class="fill range" style="left:3.2%;width:44%">2.3–34 months</div></div></div>
+      <div class="bar-row"><div class="lab">Large model<small>Data-center hardware</small></div><div class="track"><div class="fill range" style="left:4.9%;width:91.4%">3.5–69 months</div></div></div>
+    </div>
+    <div class="axis" style="margin-top:.5rem"><div></div><div><span>0</span><span>2 years</span><span>4 years</span><span>6 years</span></div></div>
+    <figcaption id="f3cap"><b>Figure 3. Small models can pay off in weeks. Big ones may never.</b> Break-even time compared with paid AI services, counting electricity only. Staff time is not included. Data from Pan and Wang (2025). Chart by the author.</figcaption>
+  </figure>
 
-  <h2>Where do district leaders go from here?</h2>
-  <p>Treat “open” as a claim to verify rather than a guarantee. Before building on an open model, ask:</p>
+  <p>A Carnegie Mellon cost study found that a small open model on a single graphics card can break even against paid services within a few months, and it recommends small open models for small and mid-size businesses <span class="cite">(Pan &amp; Wang, 2025)</span>. But that study counts electricity, not people. Someone has to install, update and secure the model. If no one on your team can do that, a paid service may still be cheaper.</p>
+
+  <h2>Step 4: Read the license, not the label</h2>
+  <p>Open-weight models come with licenses, and the terms vary. Some allow almost anything. Others limit who can use the model or how. In October 2026, Meta released a large open-weight model called Muse Spark Open. Its license requires products built on it to display “Built with Muse Spark Open,” and its usage policy says the model “is not intended for individuals under the age of 18” <span class="cite">(Meta, 2026)</span>. A tutoring business or a shop that serves teenagers would need to know that before building anything.</p>
+
+  <h2>Step 5: Check who will keep it going</h2>
+  <p>This is the step owners most often skip. The copy of a model you download is yours to keep. Researchers agree that “open release of model weights is irreversible” <span class="cite">(Kapoor et al., 2024, p. 2)</span>. Future versions and fixes are not. In April 2026, Meta stopped developing Llama, the most widely used open model family, and moved to a model available only through its own cloud. There was “no migration path” from one to the other <span class="cite">(Vaughan-Nichols, 2026)</span>. Businesses running Llama still had working copies. They no longer had a future for them.</p>
+
+  <div class="pull">A downloaded model stays on your computer. Its updates and fixes do not.<span>“Open” describes the file you get today, not what the company will do tomorrow.</span></div>
+
+  <p>None of this makes open models a bad bet. Kapoor and colleagues credit them with real benefits “that span innovation, competition, the distribution of decision-making power, and transparency” <span class="cite">(Kapoor et al., 2024, p. 1)</span>. Other researchers caution that the biggest decisions about AI still sit with a few large companies, because “access to market remains a constrained resource” <span class="cite">(Widder et al., 2024, p. 828)</span>. Both points lead to the same advice: use open models, and plan for the day the company behind yours changes course.</p>
+
+  <h2>Your checklist before you commit</h2>
   <ol class="checklist">
-    <li><div><b>Which parts are published?</b><span>Weights only, or also the code and a description of the training data?</span></div></li>
-    <li><div><b>What does the license allow?</b><span>Check for use restrictions or limits that could apply to your district or a vendor you work with.</span></div></li>
-    <li><div><b>Who maintains it, and for how long?</b><span>Ask whether the developer or vendor commits to security fixes for a set period.</span></div></li>
-    <li><div><b>How much notice comes before support ends?</b><span>Put a notice period in vendor contracts that depend on the model.</span></div></li>
-    <li><div><b>What is the exit plan?</b><span>Confirm you can keep running the last version, and identify an alternative model you could switch to.</span></div></li>
+    <li><div><b>Pick a simple first task.</b><span>Document search, ticket tagging or routine drafts. Keep a person on anything that needs judgment.</span></div></li>
+    <li><div><b>Start small.</b><span>A small model on one graphics card is cheap to test and can pay for itself in months.</span></div></li>
+    <li><div><b>Read the license.</b><span>Look for limits on users, uses, branding or company size.</span></div></li>
+    <li><div><b>Keep your own copy.</b><span>Save the exact version, its license and any data you used to adapt it.</span></div></li>
+    <li><div><b>Count the people, not just the hardware.</b><span>Decide who will install, update and secure the model.</span></div></li>
+    <li><div><b>Plan a way to switch.</b><span>Keep a short set of test questions so you can compare a replacement model quickly.</span></div></li>
   </ol>
-  <p>A larger question remains open for policymakers: should rules that reward openness require it to last? For now, that decision rests with the companies, which means districts should plan as if it could change again.</p>
+  <p>Open models can save a small business real money and keep its customers’ data close to home. Just don’t let one word make the decision for you.</p>
 
   <h2>Sources</h2>
   <ol class="refs">
-    <li>European Union. (2024). <i>Regulation (EU) 2024/1689 (Artificial Intelligence Act)</i>, Article 53. <a href="https://artificialintelligenceact.eu/article/53/">artificialintelligenceact.eu/article/53</a></li>
-    <li>Kapoor, S., Bommasani, R., et al. (2024). Position: On the societal impact of open foundation models. <i>Proceedings of the 41st International Conference on Machine Learning</i>. <a href="https://proceedings.mlr.press/v235/kapoor24a.html">proceedings.mlr.press/v235/kapoor24a.html</a></li>
-    <li>Kharpal, A. (2026, August 10). Meta to open source its most powerful AI model as it takes swipe at OpenAI, Anthropic. <i>CNBC</i>. <a href="https://www.cnbc.com/2026/08/10/meta-muse-glimmer-open-weight-ai.html">cnbc.com</a></li>
+    <li>Help Net Security. (2026, July 20). Nearly half of open-source AI projects never reach production [Report on Mozilla’s <i>State of Open Source AI 2026</i>]. <a href="https://www.helpnetsecurity.com/2026/07/20/mozilla-open-source-ai-adoption-report/">helpnetsecurity.com</a></li>
+    <li>Irugalbandara, C., Mahendra, A., Daynauth, R., et al. (2023). Scaling down to scale up: A cost-benefit analysis of replacing OpenAI’s LLM with open source SLMs in production. <i>arXiv:2312.14972</i>. <a href="https://arxiv.org/abs/2312.14972">arxiv.org/abs/2312.14972</a></li>
+    <li>Kapoor, S., Bommasani, R., et al. (2024). Position: On the societal impact of open foundation models. <i>Proceedings of the 41st International Conference on Machine Learning</i>. <a href="https://proceedings.mlr.press/v235/kapoor24a.html">proceedings.mlr.press</a></li>
     <li>Liesenfeld, A., &amp; Dingemanse, M. (2024). Rethinking open source generative AI: Open-washing and the EU AI Act. <i>Proceedings of ACM FAccT ’24</i>, 1774–1787. <a href="https://doi.org/10.1145/3630106.3659005">doi.org/10.1145/3630106.3659005</a></li>
     <li>Maris, J. (2025, February 18). Meta’s LLaMa license is still not Open Source. <i>Open Source Initiative</i>. <a href="https://opensource.org/blog/metas-llama-license-is-still-not-open-source">opensource.org</a></li>
-    <li>National Telecommunications and Information Administration (NTIA). (2024). <i>Dual-use foundation models with widely available model weights</i>. U.S. Department of Commerce. <a href="https://www.ntia.gov/sites/default/files/publications/ntia-ai-open-model-report.pdf">ntia.gov</a></li>
-    <li>Open Source Initiative. (2024). <i>The Open Source AI Definition 1.0</i>. <a href="https://opensource.org/ai/open-source-ai-definition">opensource.org/ai/open-source-ai-definition</a></li>
+    <li>McKinsey &amp; Company. (2025, April 22). <i>Open source technology in the age of AI</i>. <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/open-source-technology-in-the-age-of-ai">mckinsey.com</a></li>
+    <li>Meta. (2026, October 15). <i>Muse Spark Open</i> [Model card, Muse Model License and usage policy]. Hugging Face. <a href="https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B">huggingface.co</a></li>
+    <li>Nagle, F. (2025, June 4). Open source AI is transforming the economy—here’s what the data shows. <i>Linux Foundation</i>. <a href="https://www.linuxfoundation.org/blog/open-source-ai-is-transforming-the-economy">linuxfoundation.org</a></li>
+    <li>Pan, G., &amp; Wang, H. (2025). A cost-benefit analysis of on-premise large language model deployment: Breaking even with commercial LLM services. <i>arXiv:2509.18101</i>. <a href="https://arxiv.org/abs/2509.18101">arxiv.org/abs/2509.18101</a></li>
     <li>Vaughan-Nichols, S. J. (2026, April 30). Meta abandons open-source Llama for proprietary Muse Spark. <i>The New Stack</i>. <a href="https://thenewstack.io/meta-abandons-llama-spark/">thenewstack.io</a></li>
     <li>Widder, D. G., Whittaker, M., &amp; West, S. M. (2024). Why “open” AI systems are actually closed, and why this matters. <i>Nature, 635</i>, 827–833. <a href="https://doi.org/10.1038/s41586-024-08141-1">doi.org/10.1038/s41586-024-08141-1</a></li>
+    <li>Xu, H. A., … Raisaro, J. L. (2026). “Small” large language models in the hospital: Evaluation study on real-world data in a resource-constrained setting. <i>Journal of Medical Internet Research, 28</i>, e86453. <a href="https://doi.org/10.2196/86453">doi.org/10.2196/86453</a></li>
   </ol>
-  <p class="note"><b>Image credits:</b> Figures 1 and 2 are original graphics by the author, based on the sources cited in their captions. <b>About this piece:</b> a genre translation of the literature review “The Permanence Assumption,” written in the style of a trade-publication explainer for K-12 technology leaders. “District Tech Brief” is a fictional masthead created for this assignment.</p>
+  <p class="note"><b>Image credits:</b> Figures 1, 2 and 3 are original graphics by the author, based on the sources cited in their captions. <b>About this piece:</b> a genre translation of the literature review “The Permanence Assumption,” written in the style of a practical business explainer, modeled on <i>Inc.</i> and <i>Harvard Business Review</i>, for small business owners. “The Owner’s Desk” is a fictional masthead created for this assignment.</p>
 </div>
 
 </body>
